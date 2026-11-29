@@ -64,6 +64,7 @@ static void spacemit_k3_ufs_realize(DeviceState *dev, Error **errp)
                        K3_UFS_VENDOR_BASE + K3_UFS_VENDOR_SIZE);
     sysbus_init_mmio(sbd, &s->container);
 
+    qdev_prop_set_uint8(DEVICE(&s->ufs), "num-lanes", 2);
     sysbus_realize(ufs_sbd, errp);
     memory_region_add_subregion(&s->container, 0,
                                 sysbus_mmio_get_region(ufs_sbd, 0));
